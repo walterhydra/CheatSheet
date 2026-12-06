@@ -1,6 +1,5 @@
-import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
-import { handleApiError, requireAdmin } from "@/lib/api-utils";
+import { handleApiError, requireAdmin, revalidateSubjectData } from "@/lib/api-utils";
 import { prisma } from "@/lib/prisma";
 import { subjectSchema } from "@/lib/validation";
 
@@ -69,9 +68,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    revalidatePath("/");
-    revalidatePath(`/subjects/${created.shortCode}`);
-    revalidatePath("/admin");
+    revalidateSubjectData(created.shortCode);
 
     return NextResponse.json(
       {

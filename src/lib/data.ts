@@ -1,3 +1,4 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -25,7 +26,10 @@ export interface SubjectDetail extends SubjectSummary {
 }
 
 export async function getSubjectsWithCounts(): Promise<SubjectSummary[]> {
-  await connection();
+  "use cache";
+  cacheLife("hours");
+  cacheTag("subjects");
+
   const subjects = await prisma.subject.findMany({
     orderBy: { createdAt: "asc" },
     include: {
@@ -45,15 +49,15 @@ export async function getSubjectsWithCounts(): Promise<SubjectSummary[]> {
   }));
 }
 
-export async function getSubjectByShortCode(shortCode: string): Promise<SubjectDetail | null> {
-  await connection();
-  const decoded = decodeURIComponent(shortCode).trim();
-  if (!decoded) return null;
+async function getCachedSubjectByShortCode(normalizedCode: string): Promise<SubjectDetail | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("subjects", `subject-${normalizedCode}`);
 
   const subject = await prisma.subject.findFirst({
     where: {
       shortCode: {
-        equals: decoded,
+        equals: normalizedCode,
         mode: "insensitive",
       },
     },
@@ -83,6 +87,12 @@ export async function getSubjectByShortCode(shortCode: string): Promise<SubjectD
       updatedAt: p.updatedAt.toISOString(),
     })),
   };
+}
+
+export async function getSubjectByShortCode(shortCode: string): Promise<SubjectDetail | null> {
+  const normalized = decodeURIComponent(shortCode).trim().toUpperCase();
+  if (!normalized) return null;
+  return getCachedSubjectByShortCode(normalized);
 }
 
 export async function getAdminDashboardData() {

@@ -1,6 +1,5 @@
-import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
-import { handleApiError, requireAdmin } from "@/lib/api-utils";
+import { handleApiError, requireAdmin, revalidateSubjectData } from "@/lib/api-utils";
 import { prisma } from "@/lib/prisma";
 import { practicalSchema } from "@/lib/validation";
 
@@ -67,10 +66,7 @@ export async function PATCH(
       },
     });
 
-    revalidatePath("/");
-    revalidatePath(`/subjects/${existing.subject.shortCode}`);
-    revalidatePath(`/subjects/${targetSubject.shortCode}`);
-    revalidatePath("/admin");
+    revalidateSubjectData(existing.subject.shortCode, targetSubject.shortCode);
 
     return NextResponse.json({
       practical: {
@@ -108,9 +104,7 @@ export async function DELETE(
       },
     });
 
-    revalidatePath("/");
-    revalidatePath(`/subjects/${deleted.subject.shortCode}`);
-    revalidatePath("/admin");
+    revalidateSubjectData(deleted.subject.shortCode);
 
     return NextResponse.json({ deletedId: deleted.id });
   } catch (error) {

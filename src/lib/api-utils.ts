@@ -1,7 +1,22 @@
 import { Prisma } from "@prisma/client";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { AdminSession, getAdminSession } from "@/lib/auth";
+
+export function revalidateSubjectData(...shortCodes: string[]) {
+  revalidateTag("subjects", { expire: 0 });
+  revalidatePath("/");
+  revalidatePath("/admin");
+
+  const uniqueCodes = new Set(
+    shortCodes.map((code) => code.trim()).filter(Boolean)
+  );
+  for (const code of uniqueCodes) {
+    revalidateTag(`subject-${code.toUpperCase()}`, { expire: 0 });
+    revalidatePath(`/subjects/${code}`);
+  }
+}
 
 export async function requireAdmin(): Promise<
   { session: AdminSession; error: null } | { session: null; error: NextResponse }

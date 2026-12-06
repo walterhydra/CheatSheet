@@ -115,6 +115,7 @@ export function SubjectsDirectoryClient({ subjects }: SubjectsDirectoryClientPro
                 <span className="text-xs font-medium text-[#64748B]">Public access</span>
                 <Link
                   href={`/subjects/${encodeURIComponent(subject.shortCode)}`}
+                  prefetch={true}
                   className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#2855EB] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1D4ED8]"
                 >
                   <span>Enter</span>

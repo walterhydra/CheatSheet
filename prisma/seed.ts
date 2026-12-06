@@ -1880,7 +1880,7 @@ async function main() {
     }
   }
 
-  console.log("Seeded Cheatsheet by Milan database successfully.");
+  console.log("Seeded Cheatsheet by walterhydra database successfully.");
 }
 
 main()

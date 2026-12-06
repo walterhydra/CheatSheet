@@ -9,8 +9,8 @@ import { ToastProvider } from "@/components/ToastProvider";
 
 export const metadata: Metadata = {
   title: {
-    default: "Cheatsheet by Milan",
-    template: "%s | Cheatsheet by Milan",
+    default: "Cheatsheet by walterhydra",
+    template: "%s | Cheatsheet by walterhydra",
   },
   description:
     "Academic practical code directory where students can browse subjects, view formatted programming code, and copy it in one tap.",

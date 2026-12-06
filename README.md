@@ -1,4 +1,4 @@
-# Cheatsheet by Milan
+# Cheatsheet by walterhydra
 
 An academic practical code directory built with Next.js (App Router), TypeScript, Tailwind CSS, Prisma ORM, and PostgreSQL. Students can browse subjects, inspect syntax-highlighted code with line numbers, and copy complete practicals in one click without logging in, while administrators manage all subjects and practicals through a protected dashboard.
 

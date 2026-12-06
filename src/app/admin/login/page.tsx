@@ -19,7 +19,7 @@ async function LoginGate() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 lg:px-8">
       <Suspense fallback={<AdminLoginForm />}>
         <LoginGate />
       </Suspense>

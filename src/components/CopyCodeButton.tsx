@@ -8,7 +8,7 @@ import { copyTextToClipboard } from "@/lib/clipboard";
 interface CopyCodeButtonProps {
   code: string;
   label?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "dark";
   className?: string;
 }
 
@@ -41,16 +41,22 @@ export function CopyCodeButton({
   }
 
   const baseStyles =
-    "inline-flex items-center justify-center gap-1.5 rounded-[10px] px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap";
+    "inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap";
 
-  const variantStyles =
-    variant === "primary"
-      ? copied
-        ? "bg-[#111827] text-white"
-        : "bg-[#2855EB] text-white hover:bg-[#1D4ED8]"
-      : copied
-        ? "border border-[#111827] bg-[#111827] text-white"
-        : "border border-[#E2E8F0] bg-white text-[#111827] hover:bg-[#F8FAFC]";
+  let variantStyles = "";
+  if (variant === "primary") {
+    variantStyles = copied
+      ? "bg-[#059669] text-white shadow-xs"
+      : "bg-[#1D4ED8] text-white shadow-xs hover:bg-[#1E40AF]";
+  } else if (variant === "dark") {
+    variantStyles = copied
+      ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+      : "border border-[#30363D] bg-[#21262D] text-[#E6EDF3] hover:border-[#8B949E]/50 hover:bg-[#30363D]";
+  } else {
+    variantStyles = copied
+      ? "border border-[#059669] bg-[#059669] text-white"
+      : "border border-[#E4E1DA] bg-white text-[#121316] hover:border-[#CFCAC0] hover:bg-[#F7F6F2]";
+  }
 
   return (
     <button

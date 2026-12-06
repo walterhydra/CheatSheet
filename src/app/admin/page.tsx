@@ -28,13 +28,13 @@ async function AdminDashboardLoader() {
 
 function AdminDashboardSkeleton() {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="h-24 rounded-[12px] border border-[#E2E8F0] bg-white" />
+    <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="h-28 rounded-2xl border border-[#E4E1DA] bg-white" />
       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="h-24 rounded-[12px] border border-[#E2E8F0] bg-white" />
-        <div className="h-24 rounded-[12px] border border-[#E2E8F0] bg-white" />
+        <div className="h-24 rounded-2xl border border-[#E4E1DA] bg-white" />
+        <div className="h-24 rounded-2xl border border-[#E4E1DA] bg-white" />
       </div>
-      <div className="mt-6 h-80 rounded-[12px] border border-[#E2E8F0] bg-white" />
+      <div className="mt-6 h-80 rounded-2xl border border-[#E4E1DA] bg-white" />
     </div>
   );
 }

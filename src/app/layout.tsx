@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
@@ -13,11 +14,13 @@ export const metadata: Metadata = {
     template: "%s | Cheatsheet by walterhydra",
   },
   description:
-    "Academic practical code directory where students can browse subjects, view formatted programming code, and copy it in one tap.",
+    "Academic practical code archive where students can browse subjects, inspect syntax-highlighted programs, and copy complete scripts in one tap.",
 };
 
 function NavbarFallback() {
-  return <header className="sticky top-0 z-40 h-16 border-b border-[#E2E8F0] bg-white" />;
+  return (
+    <header className="sticky top-0 z-40 h-16 border-b border-[#E4E1DA] bg-[#F7F6F2]/85 backdrop-blur-md" />
+  );
 }
 
 export default function RootLayout({
@@ -27,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-[#F5F6F8] text-[#111827]">
+      <body className="flex min-h-full flex-col bg-[#F7F6F2] text-[#121316] selection:bg-[#1D4ED8]/15 selection:text-[#1D4ED8]">
         <ToastProvider>
           <Suspense fallback={<NavbarFallback />}>
             <Navbar />

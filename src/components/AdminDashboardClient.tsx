@@ -343,13 +343,16 @@ export function AdminDashboardClient({
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col gap-4 rounded-[12px] border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="bg-arch-grid flex flex-col gap-4 rounded-2xl border border-[#E4E1DA] bg-white p-6 shadow-[0_1px_3px_rgba(18,19,22,0.04)] sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">Admin Dashboard</h1>
-          <p className="mt-1 text-sm text-[#64748B]">
-            Signed in as <span className="font-medium text-[#111827]">{username}</span>. Manage
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#121316]">
+            Admin Dashboard
+          </h1>
+          <p className="mt-1 text-sm text-[#5A5F69]">
+            Signed in as{" "}
+            <span className="font-mono font-semibold text-[#121316]">{username}</span>. Manage
             subjects, practical numbers, topics, and code snippets.
           </p>
         </div>
@@ -358,7 +361,7 @@ export function AdminDashboardClient({
           <button
             type="button"
             onClick={openAddSubject}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:bg-[#F5F6F8]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E4E1DA] bg-white px-3.5 py-2 text-xs font-semibold text-[#121316] transition-colors hover:border-[#CFCAC0] hover:bg-[#F7F6F2]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add Subject</span>
@@ -368,7 +371,7 @@ export function AdminDashboardClient({
             type="button"
             disabled={subjects.length === 0}
             onClick={() => openAddPractical()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] bg-[#2855EB] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add Practical</span>
@@ -378,7 +381,7 @@ export function AdminDashboardClient({
             type="button"
             disabled={loggingOut}
             onClick={handleLogout}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#64748B] hover:text-[#111827]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2 text-xs font-semibold text-[#5A5F69] transition-colors hover:text-[#121316]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{loggingOut ? "Signing out..." : "Sign Out"}</span>
@@ -388,30 +391,32 @@ export function AdminDashboardClient({
 
       {/* Stats */}
       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
-          <p className="text-xs font-medium tracking-wide text-[#64748B] uppercase">
+        <div className="rounded-2xl border border-[#E4E1DA] bg-white p-5 shadow-[0_1px_2px_rgba(18,19,22,0.03)]">
+          <p className="font-mono text-[11px] font-semibold tracking-wider text-[#5A5F69] uppercase">
             Total Subjects
           </p>
-          <p className="mt-2 text-3xl font-bold text-[#111827]">{subjects.length}</p>
+          <p className="font-display mt-2 text-3xl font-bold text-[#121316]">{subjects.length}</p>
         </div>
-        <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
-          <p className="text-xs font-medium tracking-wide text-[#64748B] uppercase">
+        <div className="rounded-2xl border border-[#E4E1DA] bg-white p-5 shadow-[0_1px_2px_rgba(18,19,22,0.03)]">
+          <p className="font-mono text-[11px] font-semibold tracking-wider text-[#5A5F69] uppercase">
             Total Practicals
           </p>
-          <p className="mt-2 text-3xl font-bold text-[#111827]">{practicals.length}</p>
+          <p className="font-display mt-2 text-3xl font-bold text-[#121316]">
+            {practicals.length}
+          </p>
         </div>
       </div>
 
       {/* Controls */}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-[12px] border border-[#E2E8F0] bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#E4E1DA] bg-white p-1">
           <button
             type="button"
             onClick={() => setActiveTab("subjects")}
-            className={`cursor-pointer rounded-[9px] px-4 py-2 text-xs font-medium transition-colors ${
+            className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               activeTab === "subjects"
-                ? "bg-[#2855EB] text-white"
-                : "text-[#64748B] hover:text-[#111827]"
+                ? "bg-[#121316] text-white"
+                : "text-[#5A5F69] hover:text-[#121316]"
             }`}
           >
             Subjects ({subjects.length})
@@ -419,10 +424,10 @@ export function AdminDashboardClient({
           <button
             type="button"
             onClick={() => setActiveTab("practicals")}
-            className={`cursor-pointer rounded-[9px] px-4 py-2 text-xs font-medium transition-colors ${
+            className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               activeTab === "practicals"
-                ? "bg-[#2855EB] text-white"
-                : "text-[#64748B] hover:text-[#111827]"
+                ? "bg-[#121316] text-white"
+                : "text-[#5A5F69] hover:text-[#121316]"
             }`}
           >
             Practicals ({practicals.length})
@@ -435,7 +440,7 @@ export function AdminDashboardClient({
               value={subjectFilterId}
               onChange={(e) => setSubjectFilterId(e.target.value)}
               aria-label="Filter practicals by subject"
-              className="rounded-[12px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+              className="rounded-xl border border-[#E4E1DA] bg-white px-3.5 py-2.5 text-sm text-[#121316] focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
             >
               <option value="all">All Subjects</option>
               {subjects.map((subject) => (
@@ -448,7 +453,7 @@ export function AdminDashboardClient({
 
           <div className="relative w-full sm:w-72">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8A909B]"
               aria-hidden="true"
             />
             <input
@@ -457,13 +462,13 @@ export function AdminDashboardClient({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search subjects or practicals..."
               aria-label="Search subjects or practicals"
-              className="w-full rounded-[12px] border border-[#E2E8F0] bg-white py-2.5 pr-9 pl-10 text-sm text-[#111827] placeholder-[#64748B] focus:border-[#2855EB] focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E1DA] bg-white py-2.5 pr-9 pl-10 text-sm text-[#121316] placeholder-[#8A909B] focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#64748B] hover:text-[#111827]"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded p-1 text-[#8A909B] hover:text-[#121316]"
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -475,11 +480,11 @@ export function AdminDashboardClient({
 
       {/* Table Content */}
       {activeTab === "subjects" ? (
-        <div className="mt-4 overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white shadow-[0_1px_3px_rgba(18,19,22,0.04)]">
           {filteredSubjects.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <p className="text-sm font-medium text-[#111827]">No subjects found.</p>
-              <p className="mt-1 text-sm text-[#64748B]">
+              <p className="text-sm font-semibold text-[#121316]">No subjects found.</p>
+              <p className="mt-1 text-sm text-[#5A5F69]">
                 Add a new subject or clear your search filter.
               </p>
             </div>
@@ -487,7 +492,7 @@ export function AdminDashboardClient({
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium tracking-wide text-[#64748B] uppercase">
+                  <tr className="border-b border-[#E4E1DA] bg-[#F7F6F2] font-mono text-[11px] font-semibold tracking-wider text-[#5A5F69] uppercase">
                     <th className="px-5 py-3.5">Code</th>
                     <th className="px-5 py-3.5">Subject Name</th>
                     <th className="px-5 py-3.5">Description</th>
@@ -495,21 +500,21 @@ export function AdminDashboardClient({
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] text-sm">
+                <tbody className="divide-y divide-[#E4E1DA] text-sm">
                   {filteredSubjects.map((subject) => (
-                    <tr key={subject.id} className="hover:bg-[#F8FAFC]/70">
+                    <tr key={subject.id} className="transition-colors hover:bg-[#F7F6F2]/60">
                       <td className="px-5 py-4 align-top">
-                        <span className="inline-flex rounded-md border border-[#E2E8F0] bg-[#F5F6F8] px-2.5 py-1 font-mono text-xs font-semibold text-[#111827]">
+                        <span className="inline-flex rounded-md border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
                           {subject.shortCode}
                         </span>
                       </td>
-                      <td className="px-5 py-4 align-top font-medium text-[#111827]">
+                      <td className="px-5 py-4 align-top font-semibold text-[#121316]">
                         {subject.name}
                       </td>
-                      <td className="max-w-md px-5 py-4 align-top text-[#64748B]">
+                      <td className="max-w-md px-5 py-4 align-top text-[#5A5F69]">
                         <p className="line-clamp-2">{subject.description}</p>
                       </td>
-                      <td className="px-5 py-4 align-top whitespace-nowrap text-[#64748B]">
+                      <td className="px-5 py-4 align-top font-mono whitespace-nowrap text-[#5A5F69]">
                         {subject.practicalCount}
                       </td>
                       <td className="px-5 py-4 align-top">
@@ -517,7 +522,7 @@ export function AdminDashboardClient({
                           <Link
                             href={`/subjects/${encodeURIComponent(subject.shortCode)}`}
                             target="_blank"
-                            className="inline-flex items-center gap-1 rounded-[8px] border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#64748B] hover:text-[#111827]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-1.5 text-xs font-medium text-[#5A5F69] transition-colors hover:border-[#CFCAC0] hover:text-[#121316]"
                             title="View public subject page"
                           >
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -526,7 +531,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => openEditSubject(subject)}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#111827] hover:bg-[#F5F6F8]"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#121316] transition-colors hover:bg-[#F7F6F2]"
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Edit</span>
@@ -534,7 +539,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => setDeleteTarget({ type: "subject", item: subject })}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Delete</span>
@@ -549,11 +554,11 @@ export function AdminDashboardClient({
           )}
         </div>
       ) : (
-        <div className="mt-4 overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white shadow-[0_1px_3px_rgba(18,19,22,0.04)]">
           {filteredPracticals.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <p className="text-sm font-medium text-[#111827]">No practicals found.</p>
-              <p className="mt-1 text-sm text-[#64748B]">
+              <p className="text-sm font-semibold text-[#121316]">No practicals found.</p>
+              <p className="mt-1 text-sm text-[#5A5F69]">
                 Add a practical or adjust your subject/search filters.
               </p>
             </div>
@@ -561,7 +566,7 @@ export function AdminDashboardClient({
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium tracking-wide text-[#64748B] uppercase">
+                  <tr className="border-b border-[#E4E1DA] bg-[#F7F6F2] font-mono text-[11px] font-semibold tracking-wider text-[#5A5F69] uppercase">
                     <th className="px-5 py-3.5">Subject</th>
                     <th className="px-5 py-3.5">No.</th>
                     <th className="px-5 py-3.5">Title / Topic</th>
@@ -569,22 +574,22 @@ export function AdminDashboardClient({
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] text-sm">
+                <tbody className="divide-y divide-[#E4E1DA] text-sm">
                   {filteredPracticals.map((practical) => (
-                    <tr key={practical.id} className="hover:bg-[#F8FAFC]/70">
+                    <tr key={practical.id} className="transition-colors hover:bg-[#F7F6F2]/60">
                       <td className="px-5 py-4 align-top">
-                        <span className="inline-flex rounded-md border border-[#E2E8F0] bg-[#F5F6F8] px-2.5 py-1 font-mono text-xs font-semibold text-[#111827]">
+                        <span className="inline-flex rounded-md border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
                           {practical.subjectShortCode}
                         </span>
                       </td>
-                      <td className="px-5 py-4 align-top font-mono text-xs font-semibold text-[#111827]">
+                      <td className="px-5 py-4 align-top font-mono text-xs font-bold text-[#121316]">
                         {String(practical.number).padStart(2, "0")}
                       </td>
-                      <td className="max-w-md px-5 py-4 align-top font-medium text-[#111827]">
+                      <td className="max-w-md px-5 py-4 align-top font-medium text-[#121316]">
                         {practical.title}
                       </td>
                       <td className="px-5 py-4 align-top">
-                        <span className="inline-flex rounded-md border border-[#E2E8F0] bg-[#F5F6F8] px-2 py-0.5 text-xs font-medium text-[#64748B]">
+                        <span className="inline-flex rounded-md border border-[#E4E1DA] bg-[#F7F6F2] px-2 py-0.5 font-mono text-xs font-medium text-[#5A5F69]">
                           {practical.language}
                         </span>
                       </td>
@@ -593,7 +598,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => openEditPractical(practical)}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#111827] hover:bg-[#F5F6F8]"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#121316] transition-colors hover:bg-[#F7F6F2]"
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Edit</span>
@@ -601,7 +606,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => setDeleteTarget({ type: "practical", item: practical })}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Delete</span>
@@ -620,20 +625,23 @@ export function AdminDashboardClient({
       {/* Subject Modal */}
       {subjectModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121316]/50 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="subject-modal-title"
         >
-          <div className="w-full max-w-lg rounded-[12px] border border-[#E2E8F0] bg-white p-6 shadow-[0_8px_24px_rgba(17,24,39,0.12)]">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-              <h2 id="subject-modal-title" className="text-lg font-semibold text-[#111827]">
+          <div className="animate-panel-reveal w-full max-w-lg rounded-2xl border border-[#E4E1DA] bg-white p-6 shadow-[0_20px_50px_rgba(18,19,22,0.18)]">
+            <div className="flex items-center justify-between border-b border-[#E4E1DA] pb-3.5">
+              <h2
+                id="subject-modal-title"
+                className="font-display text-lg font-bold text-[#121316]"
+              >
                 {editingSubject ? "Edit Subject" : "Add Subject"}
               </h2>
               <button
                 type="button"
                 onClick={() => setSubjectModalOpen(false)}
-                className="rounded p-1 text-[#64748B] hover:text-[#111827]"
+                className="cursor-pointer rounded-lg p-1 text-[#5A5F69] hover:bg-[#F7F6F2] hover:text-[#121316]"
                 aria-label="Close subject modal"
               >
                 <X className="h-4 w-4" />
@@ -644,14 +652,14 @@ export function AdminDashboardClient({
               {subjectError && (
                 <div
                   role="alert"
-                  className="rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
                 >
                   {subjectError}
                 </div>
               )}
 
               <div>
-                <label htmlFor="subject-name" className="block text-xs font-medium text-[#111827]">
+                <label htmlFor="subject-name" className="block text-xs font-semibold text-[#121316]">
                   Subject Name
                 </label>
                 <input
@@ -660,13 +668,13 @@ export function AdminDashboardClient({
                   required
                   value={subName}
                   onChange={(e) => setSubName(e.target.value)}
-                  placeholder="e.g., Computational Intelligence"
-                  className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+                  placeholder="e.g., Data Science and Machine Learning"
+                  className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#121316] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="subject-code" className="block text-xs font-medium text-[#111827]">
+                <label htmlFor="subject-code" className="block text-xs font-semibold text-[#121316]">
                   Subject Short Code
                 </label>
                 <input
@@ -675,13 +683,13 @@ export function AdminDashboardClient({
                   required
                   value={subShortCode}
                   onChange={(e) => setSubShortCode(e.target.value.toUpperCase())}
-                  placeholder="e.g., CI"
-                  className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 font-mono text-sm text-[#111827] uppercase focus:border-[#2855EB] focus:outline-none"
+                  placeholder="e.g., DSML"
+                  className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 font-mono text-sm text-[#121316] uppercase focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="subject-desc" className="block text-xs font-medium text-[#111827]">
+                <label htmlFor="subject-desc" className="block text-xs font-semibold text-[#121316]">
                   Description
                 </label>
                 <textarea
@@ -691,7 +699,7 @@ export function AdminDashboardClient({
                   value={subDescription}
                   onChange={(e) => setSubDescription(e.target.value)}
                   placeholder="Brief academic overview of the subject and practicals..."
-                  className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#121316] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                 />
               </div>
 
@@ -700,14 +708,14 @@ export function AdminDashboardClient({
                   type="button"
                   disabled={subjectSaving}
                   onClick={() => setSubjectModalOpen(false)}
-                  className="cursor-pointer rounded-[10px] border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#111827] hover:bg-[#F5F6F8]"
+                  className="cursor-pointer rounded-lg border border-[#E4E1DA] bg-white px-4 py-2 text-xs font-semibold text-[#121316] hover:bg-[#F7F6F2]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={subjectSaving}
-                  className="cursor-pointer rounded-[10px] bg-[#2855EB] px-4 py-2 text-xs font-medium text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                  className="cursor-pointer rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-60"
                 >
                   {subjectSaving
                     ? "Saving..."
@@ -724,20 +732,23 @@ export function AdminDashboardClient({
       {/* Practical Modal */}
       {practicalModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121316]/50 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="practical-modal-title"
         >
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[12px] border border-[#E2E8F0] bg-white p-6 shadow-[0_8px_24px_rgba(17,24,39,0.12)]">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-              <h2 id="practical-modal-title" className="text-lg font-semibold text-[#111827]">
+          <div className="animate-panel-reveal max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E4E1DA] bg-white p-6 shadow-[0_20px_50px_rgba(18,19,22,0.18)]">
+            <div className="flex items-center justify-between border-b border-[#E4E1DA] pb-3.5">
+              <h2
+                id="practical-modal-title"
+                className="font-display text-lg font-bold text-[#121316]"
+              >
                 {editingPractical ? "Edit Practical" : "Add Practical"}
               </h2>
               <button
                 type="button"
                 onClick={() => setPracticalModalOpen(false)}
-                className="rounded p-1 text-[#64748B] hover:text-[#111827]"
+                className="cursor-pointer rounded-lg p-1 text-[#5A5F69] hover:bg-[#F7F6F2] hover:text-[#121316]"
                 aria-label="Close practical modal"
               >
                 <X className="h-4 w-4" />
@@ -748,7 +759,7 @@ export function AdminDashboardClient({
               {practicalError && (
                 <div
                   role="alert"
-                  className="rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
                 >
                   {practicalError}
                 </div>
@@ -758,7 +769,7 @@ export function AdminDashboardClient({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="practical-subject"
-                    className="block text-xs font-medium text-[#111827]"
+                    className="block text-xs font-semibold text-[#121316]"
                   >
                     Select Subject
                   </label>
@@ -767,7 +778,7 @@ export function AdminDashboardClient({
                     required
                     value={pracSubjectId}
                     onChange={(e) => setPracSubjectId(e.target.value)}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#121316] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                   >
                     {subjects.map((subject) => (
                       <option key={subject.id} value={subject.id}>
@@ -780,7 +791,7 @@ export function AdminDashboardClient({
                 <div>
                   <label
                     htmlFor="practical-number"
-                    className="block text-xs font-medium text-[#111827]"
+                    className="block text-xs font-semibold text-[#121316]"
                   >
                     Practical Number
                   </label>
@@ -792,7 +803,7 @@ export function AdminDashboardClient({
                     required
                     value={pracNumber}
                     onChange={(e) => setPracNumber(e.target.value)}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 font-mono text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 font-mono text-sm text-[#121316] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                   />
                 </div>
               </div>
@@ -801,7 +812,7 @@ export function AdminDashboardClient({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="practical-title"
-                    className="block text-xs font-medium text-[#111827]"
+                    className="block text-xs font-semibold text-[#121316]"
                   >
                     Practical Title or Topic
                   </label>
@@ -811,15 +822,15 @@ export function AdminDashboardClient({
                     required
                     value={pracTitle}
                     onChange={(e) => setPracTitle(e.target.value)}
-                    placeholder="e.g., Implement Breadth-First Search in Python"
-                    className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+                    placeholder="e.g., Feature Extraction using PCA and LDA"
+                    className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#121316] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="practical-language"
-                    className="block text-xs font-medium text-[#111827]"
+                    className="block text-xs font-semibold text-[#121316]"
                   >
                     Programming Language
                   </label>
@@ -828,7 +839,7 @@ export function AdminDashboardClient({
                     required
                     value={pracLanguage}
                     onChange={(e) => setPracLanguage(e.target.value)}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#2855EB] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#E4E1DA] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#121316] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 focus:outline-none"
                   >
                     {languageOptions.map((lang) => (
                       <option key={lang} value={lang}>
@@ -843,12 +854,12 @@ export function AdminDashboardClient({
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="practical-code"
-                    className="block text-xs font-medium text-[#111827]"
+                    className="block text-xs font-semibold text-[#121316]"
                   >
                     Complete Programming Code
                   </label>
-                  <span className="text-[11px] text-[#64748B]">
-                    Tab inserts 4 spaces · Indentation preserved
+                  <span className="font-mono text-[11px] text-[#5A5F69]">
+                    Tab = 4 spaces · Indentation preserved
                   </span>
                 </div>
                 <textarea
@@ -862,7 +873,7 @@ export function AdminDashboardClient({
                   onChange={(e) => setPracCode(e.target.value)}
                   onKeyDown={handleCodeEditorKeyDown}
                   placeholder="Paste or write complete formatted practical code here..."
-                  className="mt-1.5 w-full overflow-x-auto rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 font-mono text-[13px] leading-6 whitespace-pre text-[#111827] focus:border-[#2855EB] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full overflow-x-auto rounded-xl border border-[#262C36] bg-[#0E1117] p-4 font-mono text-[13px] leading-6 whitespace-pre text-[#E6EDF3] placeholder-[#6E7681] focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/25 focus:outline-none"
                 />
               </div>
 
@@ -871,14 +882,14 @@ export function AdminDashboardClient({
                   type="button"
                   disabled={practicalSaving}
                   onClick={() => setPracticalModalOpen(false)}
-                  className="cursor-pointer rounded-[10px] border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#111827] hover:bg-[#F5F6F8]"
+                  className="cursor-pointer rounded-lg border border-[#E4E1DA] bg-white px-4 py-2 text-xs font-semibold text-[#121316] hover:bg-[#F7F6F2]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={practicalSaving}
-                  className="cursor-pointer rounded-[10px] bg-[#2855EB] px-4 py-2 text-xs font-medium text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                  className="cursor-pointer rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-60"
                 >
                   {practicalSaving
                     ? "Saving..."

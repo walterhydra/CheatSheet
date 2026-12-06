@@ -1,39 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f6f8;
-  --surface: #ffffff;
-  --primary: #2855eb;
-  --primary-hover: #1d4ed8;
-  --text-primary: #111827;
-  --text-secondary: #64748b;
-  --border-color: #e2e8f0;
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1efea;
+  --ink-primary: #121316;
+  --ink-secondary: #5a5f69;
+  --ink-muted: #8a909b;
+  --border-subtle: #e4e1da;
+  --border-strong: #cfcac0;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eef2ff;
+  --code-bg: #0e1117;
+  --code-header: #161b22;
+  --code-border: #262c36;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--text-primary);
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-display: "Space Grotesk Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-body {
-  background-color: #f5f6f8;
-  color: #111827;
-  font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Crisp academic light syntax highlighting tokens */
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle architectural grid background for hero surfaces */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 19, 22, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 22, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-reveal {
+  animation: panelReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-reveal {
+    animation: none;
+  }
+}
+
+/* High-contrast obsidian syntax highlighting tokens */
 .code-token.comment,
 .code-token.prolog,
 .code-token.doctype,
 .code-token.cdata {
-  color: #64748b;
+  color: #8b949e;
   font-style: italic;
 }
 
 .code-token.punctuation {
-  color: #475569;
+  color: #9ca3af;
 }
 
 .code-token.property,
@@ -43,7 +89,7 @@ body {
 .code-token.constant,
 .code-token.symbol,
 .code-token.deleted {
-  color: #b45309;
+  color: #79c0ff;
 }
 
 .code-token.selector,
@@ -52,29 +98,29 @@ body {
 .code-token.char,
 .code-token.builtin,
 .code-token.inserted {
-  color: #047857;
+  color: #7ee787;
 }
 
 .code-token.operator,
 .code-token.entity,
 .code-token.url {
-  color: #334155;
+  color: #ffa657;
 }
 
 .code-token.atrule,
 .code-token.attr-value,
 .code-token.keyword {
-  color: #2855eb;
+  color: #ff7b72;
   font-weight: 500;
 }
 
 .code-token.function,
 .code-token.class-name {
-  color: #6d28d9;
+  color: #d2a8ff;
 }
 
 .code-token.regex,
 .code-token.important,
 .code-token.variable {
-  color: #be123c;
+  color: #ffa657;
 }

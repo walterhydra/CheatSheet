@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useState } from "react";
-import { CheckCircle2, AlertCircle, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, X } from "lucide-react";
 
 type ToastVariant = "success" | "error";
 
@@ -38,24 +38,24 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"
+        className="pointer-events-none fixed right-5 bottom-5 z-50 flex flex-col gap-2"
       >
         {toasts.map((toast) => (
           <div
             key={toast.id}
             role="status"
-            className="pointer-events-auto flex items-center gap-2.5 rounded-[12px] border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-medium text-[#111827] shadow-[0_4px_12px_rgba(17,24,39,0.08)]"
+            className="animate-panel-reveal pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#262C36] bg-[#121316] px-4 py-3 text-xs font-medium text-white shadow-[0_10px_28px_rgba(18,19,22,0.24)]"
           >
             {toast.variant === "success" ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2855EB]" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
             ) : (
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
             )}
             <span>{toast.message}</span>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
-              className="ml-1 rounded p-0.5 text-[#64748B] hover:text-[#111827]"
+              className="ml-1 cursor-pointer rounded p-0.5 text-[#8A909B] transition-colors hover:text-white"
               aria-label="Dismiss notification"
             >
               <X className="h-3.5 w-3.5" />

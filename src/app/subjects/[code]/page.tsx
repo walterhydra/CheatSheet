@@ -39,10 +39,14 @@ async function SubjectDetailLoader({ params }: { params: Promise<{ code: string 
 
 function SubjectDetailSkeleton() {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="h-5 w-32 rounded bg-[#E2E8F0]" />
-      <div className="mt-5 h-36 rounded-[12px] border border-[#E2E8F0] bg-white p-8" />
-      <div className="mt-6 h-80 rounded-[12px] border border-[#E2E8F0] bg-white p-6" />
+    <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="h-6 w-36 rounded-lg bg-[#E4E1DA]" />
+      <div className="mt-4 h-40 rounded-2xl border border-[#E4E1DA] bg-white p-8" />
+      <div className="mt-6 space-y-3">
+        {[1, 2, 3].map((item) => (
+          <div key={item} className="h-24 rounded-2xl border border-[#E4E1DA] bg-white p-6" />
+        ))}
+      </div>
     </div>
   );
 }

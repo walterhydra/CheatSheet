@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cheatsheet by Milan
 
-## Getting Started
+An academic practical code directory built with Next.js (App Router), TypeScript, Tailwind CSS, Prisma ORM, and PostgreSQL. Students can browse subjects, inspect syntax-highlighted code with line numbers, and copy complete practicals in one click without logging in, while administrators manage all subjects and practicals through a protected dashboard.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework:** Next.js (App Router) + TypeScript
+- **Styling:** Tailwind CSS v4 + Inter & JetBrains Mono
+- **Icons:** Lucide React
+- **Database & ORM:** PostgreSQL + Prisma ORM
+- **Syntax Highlighting:** PrismJS (Python, C, C++, Java, JavaScript, TypeScript, SQL, Bash, Go, Rust, HTML, CSS, JSON, PHP, Ruby)
+- **Authentication:** HMAC-SHA256 signed `HttpOnly` session cookies with timing-safe credential verification
+- **Validation:** Zod
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `prisma/schema.prisma` — `Subject` and `Practical` models with unique constraints and cascading deletes
+- `prisma/seed.ts` — Seeds the initial subjects (`CI`, `WN`, `FOA`, `CNS`, `DSML`) and sample practicals
+- `src/app/page.tsx` — Homepage with hero section and searchable Subjects Directory
+- `src/app/subjects/[code]/page.tsx` — Dynamic subject details page with ordered practicals and expandable code viewer
+- `src/app/admin/login/page.tsx` — Admin authentication page
+- `src/app/admin/page.tsx` — Protected admin dashboard for managing subjects and practicals
+- `src/app/api/**` — Public read APIs and server-authorized admin CRUD endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Setup
 
-## Learn More
+1. **Install dependencies:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Configure environment variables:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Copy `.env.example` to `.env` and fill in your PostgreSQL connection string, admin credentials, and signing secret:
 
-## Deploy on Vercel
+   ```bash
+   cp .env.example .env
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Required variables:
+   - `DATABASE_URL` — PostgreSQL connection string
+   - `ADMIN_USERNAME` — Admin login username (defaults to `admin`)
+   - `ADMIN_PASSWORD` — Strong password for admin login
+   - `AUTH_SECRET` — Random secret string (at least 32 characters) for signing session cookies
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Push the Prisma schema and seed initial data:**
+
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   npm run db:seed
+   ```
+
+4. **Start the development server:**
+
+   ```bash
+   npm run dev
+   ```
+
+   Open `http://localhost:3000` in your browser.
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Create a new project on Vercel and connect a managed PostgreSQL database (such as Neon, Supabase, or Vercel Postgres).
+3. Add the environment variables (`DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `AUTH_SECRET`) in **Vercel Project Settings → Environment Variables**.
+4. `package.json` includes `"postinstall": "prisma generate"`, so Vercel automatically generates the Prisma Client during deployment.
+5. After the first deployment (or from your local terminal pointing at the production `DATABASE_URL`), push the schema and seed initial subjects:
+
+   ```bash
+   npx prisma db push
+   npm run db:seed
+   ```
+
+## Notes
+
+- Sample practicals are included for demonstration only. Sign in at `/admin` to add, edit, or delete subjects and replace sample code with your own practicals.

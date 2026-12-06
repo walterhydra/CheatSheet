@@ -1,8 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 
-const TRANSIENT_ERROR_CODES = new Set(["P1001", "P1002", "P1017"]);
+const TRANSIENT_ERROR_CODES = new Set(["P1001", "P1002", "P1017", "P2024"]);
 const TRANSIENT_MESSAGE_PATTERN =
-  /Error in PostgreSQL connection|kind:\s*Closed|Server has closed the connection|Can't reach database server|ECONNRESET|ETIMEDOUT/i;
+  /Error in PostgreSQL connection|kind:\s*Closed|Server has closed the connection|Can't reach database server|Timed out fetching a new connection|ECONNRESET|ETIMEDOUT/i;
 
 function isTransientConnectionError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
